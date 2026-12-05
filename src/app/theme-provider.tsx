@@ -1,13 +1,9 @@
 "use client";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { theme } from "@/theme";
+import { theme } from "@/constants/theme";
 
-export function AppThemeProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function AppThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />

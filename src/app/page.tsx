@@ -1,11 +1,12 @@
-"use client";
 import { Box } from "@mui/material";
 import { Carousel } from "@/components/Carousel";
 import { ProductCard } from "@/components/ProductCard";
-import { PRODUCTS } from "@/constants/constants";
 
-export default function Home() {
-  const productElements = PRODUCTS.map((product) => (
+import { getProducts } from "@/lib/services/product-service";
+
+export default async function Home() {
+  const products = await getProducts();
+  const productElements = products.map((product) => (
     <ProductCard key={product.id} product={product} />
   ));
 
